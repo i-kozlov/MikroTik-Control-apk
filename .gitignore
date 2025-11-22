@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+*.apk
+*.aar
+
+# IDE
+.idea/
+.DS_Store
+*.iml
+*.iws
+*.ipr
+
+# Local
+local.properties
+gradle.properties
+
+# Build
+out/

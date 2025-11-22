@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MikroTik Controller</string>
+    <string name="title_mikrotik_controller">Контроллер MikroTik</string>
+    <string name="label_allow_tv">Разрешить ТВ на весь день</string>
+    <string name="button_allow_tv_all_day">Вкл</string>
+    <string name="label_blocking">Блокировка</string>
+    <string name="label_enabled">Вкл</string>
+    <string name="label_disabled">Откл</string>
+    <string name="button_block">Блокировка</string>
+    <string name="button_refresh">Обновить</string>
+    <string name="label_disable_for">Временно выключить блокировку на</string>
+    <string name="duration_15_min">15 минут</string>
+    <string name="duration_30_min">30 минут</string>
+    <string name="duration_60_min">60 минут</string>
+    <string name="duration_90_min">90 минут</string>
+    <string name="duration_till_tomorrow">До завтра</string>
+    <string name="button_disable_tv">Выкл</string>
+</resources>
