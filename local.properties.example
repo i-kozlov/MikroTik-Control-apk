@@ -1,0 +1,15 @@
+# MikroTik Configuration
+# ВАЖНО: Скопируйте этот файл в local.properties и заполните реальные данные
+# ВНИМАНИЕ: local.properties добавлен в .gitignore и НЕ должен быть в git!
+
+# Имя пользователя MikroTik
+MIKROTIK_USERNAME=your_username_here
+
+# Пароль MikroTik (ОЧЕНЬ ВАЖНО: никогда не коммитьте реальный пароль в git!)
+MIKROTIK_PASSWORD=your_password_here
+
+# Локальный адрес (внутри сети)
+MIKROTIK_BASE_URL_LOCAL=https://192.168.88.1
+
+# Удаленный адрес (снаружи сети)
+MIKROTIK_BASE_URL_REMOTE=https://your.remote.domain.com

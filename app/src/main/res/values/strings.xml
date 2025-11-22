@@ -16,4 +16,5 @@
     <string name="duration_90_min">90 минут</string>
     <string name="duration_till_tomorrow">До завтра</string>
     <string name="button_disable_tv">Выкл</string>
+    <string name="connection_successful">Подключено успешно</string>
 </resources>

@@ -48,7 +48,9 @@ class MainViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        error = e.message ?: "Unknown error"
+                        error = e.message ?: "Unknown error",
+                        connectionStatus = "Ошибка подключения",
+                        isConnected = false
                     )
                 }
             }
@@ -134,6 +136,12 @@ class MainViewModel(
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, "Error in auto-refresh", e)
+                    _uiState.update {
+                        it.copy(
+                            connectionStatus = "Ошибка подключения",
+                            isConnected = false
+                        )
+                    }
                 }
             }
         }

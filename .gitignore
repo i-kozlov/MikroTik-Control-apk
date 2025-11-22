@@ -17,3 +17,6 @@ gradle.properties
 
 # Build
 out/
+
+# Gradle wrapper (can be regenerated)
+gradle/wrapper/gradle-wrapper.jar

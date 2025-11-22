@@ -1,6 +1,8 @@
 package com.mikrotik.controller.ui.screen
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +17,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,7 +35,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mikrotik.controller.R
 import com.mikrotik.controller.ui.viewmodel.MainViewModel
@@ -65,30 +71,35 @@ fun MainScreen(viewModel: MainViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            if (uiState.value.isLoading) {
-                CircularProgressIndicator()
-            } else {
-                StatusSection(
-                    tvEnabled = uiState.value.tvEnabled,
-                    blockEverythingEnabled = uiState.value.blockEverythingEnabled,
-                    onEnableTv = { viewModel.enableTv() },
-                    onDisableTv = { viewModel.disableTv() },
-                    onBlockEverything = { viewModel.blockEverything() },
-                    onDisableBlockEverything = { duration ->
-                        viewModel.disableBlockEverything(duration)
-                    }
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                ConnectionStatusIndicator(
-                    status = uiState.value.connectionStatus,
-                    isConnected = uiState.value.isConnected
-                )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                if (uiState.value.isLoading) {
+                    CircularProgressIndicator()
+                } else {
+                    StatusSection(
+                        tvEnabled = uiState.value.tvEnabled,
+                        blockEverythingEnabled = uiState.value.blockEverythingEnabled,
+                        onEnableTv = { viewModel.enableTv() },
+                        onDisableTv = { viewModel.disableTv() },
+                        onBlockEverything = { viewModel.blockEverything() },
+                        onDisableBlockEverything = { duration ->
+                            viewModel.disableBlockEverything(duration)
+                        }
+                    )
+                }
             }
+            ConnectionStatusFooter(
+                status = uiState.value.connectionStatus,
+                isConnected = uiState.value.isConnected
+            )
         }
     }
 }
@@ -106,35 +117,21 @@ private fun StatusSection(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        StatusCard(
-            title = stringResource(R.string.label_allow_tv),
-            isEnabled = tvEnabled,
-            enableText = if (tvEnabled) stringResource(R.string.label_enabled) else stringResource(R.string.label_disabled)
-        )
-
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            if (!tvEnabled) {
-                Button(
-                    onClick = onEnableTv,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.button_allow_tv_all_day))
-                }
-            } else {
-                Button(
-                    onClick = onDisableTv,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.button_disable_tv))
-                }
-            }
+            Text(
+                stringResource(R.string.label_allow_tv),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Switch(
+                checked = tvEnabled,
+                onCheckedChange = { if (it) onEnableTv() else onDisableTv() }
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -153,21 +150,26 @@ private fun StatusSection(
             )
 
             val durations = listOf(
-                stringResource(R.string.duration_15_min) to "on_for_min_15",
-                stringResource(R.string.duration_30_min) to "on_for_min_30",
-                stringResource(R.string.duration_60_min) to "on_for_min_60",
-                stringResource(R.string.duration_90_min) to "on_for_min_90",
-                stringResource(R.string.duration_till_tomorrow) to "on_till_tomorrow"
+                stringResource(R.string.duration_15_min) to "on_for_min_15" to Color(0xFF4CAF50),    // Green
+                stringResource(R.string.duration_30_min) to "on_for_min_30" to Color(0xFF8BC34A),   // Light Green
+                stringResource(R.string.duration_60_min) to "on_for_min_60" to Color(0xFFFFD700),   // Gold Yellow
+                stringResource(R.string.duration_90_min) to "on_for_min_90" to Color(0xFFFF9800),   // Orange
+                stringResource(R.string.duration_till_tomorrow) to "on_till_tomorrow" to Color(0xFFF44336)  // Red
             )
 
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                durations.forEach { (label, scriptId) ->
+                durations.forEach { (labelAndScript, color) ->
+                    val (label, scriptId) = labelAndScript
                     Button(
                         onClick = { onDisableBlockEverything(scriptId) },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = color,
+                            contentColor = Color.White
+                        )
                     ) {
                         Text(label)
                     }
@@ -215,19 +217,30 @@ private fun StatusCard(
 }
 
 @Composable
-private fun ConnectionStatusIndicator(
+private fun ConnectionStatusFooter(
     status: String?,
     isConnected: Boolean
 ) {
     if (status != null) {
-        Text(
-            text = status,
-            style = MaterialTheme.typography.labelSmall,
-            color = if (isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+        val backgroundColor = if (isConnected) {
+            Color(0xFF4CAF50) // Green
+        } else {
+            Color(0xFFFF5252) // Red
+        }
+
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp),
-            fontSize = androidx.compose.ui.unit.TextUnit(10f, androidx.compose.ui.unit.TextUnitType.Sp)
-        )
+                .background(backgroundColor)
+                .padding(12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = status,
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
